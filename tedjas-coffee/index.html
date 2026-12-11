@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEDJAS Coffee · B2B-расчётчик перехода на свежеобжаренное зерно</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23191615'/%3E%3Cpath d='M14 5.5c3.8 2.6 5.2 5.7 5.2 8.5s-1.4 5.9-5.2 8.5c-3.8-2.6-5.2-5.7-5.2-8.5S10.2 8.1 14 5.5Z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <meta name="description" content="Быстрый расчёт себестоимости чашки (18 г), выгоды −35% на первую партию и подбор 3 реальных лотов из каталога обжарщика TEDJAS Coffee для кофейни, ресторана или офиса.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://tedjas.coffee/opt/" target="_blank" rel="noopener" aria-label="TEDJAS Coffee — оптовый раздел">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14 6.5c3.4 2.4 4.8 5.2 4.8 7.5s-1.4 5.1-4.8 7.5c-3.4-2.4-4.8-5.2-4.8-7.5s1.4-5.1 4.8-7.5Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 7.2c-1.1 2.2-1.1 4.6 0 6.8 1.1 2.2 1.1 4.6 0 6.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">TEDJAS</span>
+        <span class="brand-sub">Опт · Москва</span>
+      </a>
+      <div class="header-meta">
+        <span class="pill-discount">−35% на 1-й заказ</span>
+        <a class="header-link" href="https://t.me/coffeetedjas" target="_blank" rel="noopener">@coffeetedjas ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Калькулятор перехода для HoReCa и офисов</p>
+        <h1>Посчитайте чашку и экономию на&nbsp;свежеобжаренном зерне TEDJAS</h1>
+        <p class="hero-lead">Выберите формат точки, месячный расход и&nbsp;текущую цену закупки&nbsp;— сразу покажем себестоимость чашки (18&nbsp;г), выгоду на&nbsp;первой партии (−35%) и&nbsp;три реальных лота из&nbsp;открытого каталога <a href="https://tedjas.coffee/opt/" target="_blank" rel="noopener">tedjas.coffee</a>.</p>
+        <div class="hero-facts" role="list">
+          <div class="fact" role="listitem"><strong>от 5 кг</strong><span>минимальный опт</span></div>
+          <div class="fact" role="listitem"><strong>&gt; 50 позиций</strong><span>эспрессо, бленды, фильтр</span></div>
+          <div class="fact" role="listitem"><strong>бесплатно</strong><span>дегустационный сет</span></div>
+          <div class="fact" role="listitem"><strong>1–2 дня</strong><span>доставка по Москве</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="calculator" aria-label="Расчётчик перехода">
+      <div class="container workspace-grid">
+
+        <!-- Левая колонка: параметры -->
+        <div class="panel controls-panel">
+          <div class="panel-head">
+            <span class="step-tag">Шаг 1</span>
+            <h2>Параметры вашей точки</h2>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="format-label">Формат точки</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="format-label">
+              <button type="button" class="seg-btn is-active" data-format="coffee_shop" role="radio" aria-checked="true">
+                <span class="seg-title">Кофейня</span>
+                <span class="seg-hint">моносорта + фильтр</span>
+              </button>
+              <button type="button" class="seg-btn" data-format="restaurant" role="radio" aria-checked="false">
+                <span class="seg-title">Ресторан</span>
+                <span class="seg-hint">стабильный поток HoReCa</span>
+              </button>
+              <button type="button" class="seg-btn" data-format="office" role="radio" aria-checked="false">
+                <span class="seg-title">Офис</span>
+                <span class="seg-hint">автоматы и ровный вкус</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-row">
+              <label class="field-label" for="kg-input">Расход зерна в месяц</label>
+              <div class="num-input-wrap">
+                <input type="number" id="kg-input" min="5" max="200" step="1" value="40" inputmode="numeric" aria-label="Расход зерна в месяц, кг">
+                <span class="unit">кг</span>
+              </div>
+            </div>
+            <input type="range" id="kg-range" min="5" max="200" step="1" value="40" aria-label="Ползунок расхода зерна">
+            <div class="range-scale">
+              <span>5 кг</span>
+              <span id="cups-estimate">≈ 2 222 чашки / мес</span>
+              <span>200 кг</span>
+            </div>
+            <div class="presets" aria-label="Быстрый выбор объёма">
+              <button type="button" class="preset-chip" data-kg="10">10 кг</button>
+              <button type="button" class="preset-chip is-active" data-kg="40">40 кг</button>
+              <button type="button" class="preset-chip" data-kg="80">80 кг</button>
+              <button type="button" class="preset-chip" data-kg="150">150 кг</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-row">
+              <label class="field-label" for="price-input">Текущая цена закупки</label>
+              <div class="num-input-wrap">
+                <input type="number" id="price-input" min="1000" max="5000" step="50" value="2800" inputmode="numeric" aria-label="Текущая цена закупки, рублей за кг">
+                <span class="unit">₽/кг</span>
+              </div>
+            </div>
+            <input type="range" id="price-range" min="1200" max="4500" step="50" value="2800" aria-label="Ползунок текущей цены закупки">
+            <div class="range-scale">
+              <span>1 200 ₽</span>
+              <span>текущий поставщик</span>
+              <span>4 500 ₽</span>
+            </div>
+          </div>
+
+          <div class="mix-note">
+            <strong>Пропорция меню для расчёта:</strong>
+            <span id="mix-description">35% эспрессо · 45% молочные · 20% фильтр</span>
+          </div>
+        </div>
+
+        <!-- Правая колонка: расчёт -->
+        <div class="panel results-panel" aria-live="polite">
+          <div class="panel-head results-head">
+            <div>
+              <span class="step-tag">Итог расчёта</span>
+              <h2>Экономика перехода</h2>
+            </div>
+            <span class="cup-badge">Закладка 18 г</span>
+          </div>
+
+          <div class="kpi-hero">
+            <div class="kpi-main">
+              <span class="kpi-label">Себестоимость 1 чашки на 1-й партии (−35%)</span>
+              <div class="kpi-value-row">
+                <strong class="kpi-big" id="res-first-cup">29,9 ₽</strong>
+                <span class="kpi-compare" id="res-current-cup">сейчас 50,4 ₽</span>
+              </div>
+              <p class="kpi-sub" id="res-catalog-cup">По открытому каталогу без опт. скидки: 46,0 ₽ / чашка</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card accent-green">
+              <span class="kpi-label" id="res-first-saving-label">Экономия на 1-й партии (−35%)</span>
+              <strong class="kpi-num" id="res-first-saving">45 480 ₽</strong>
+              <span class="kpi-hint" id="res-first-batch-total">1-я партия: 66 520 ₽ вместо 112 000 ₽</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="res-year-label">Ориентировочно за год</span>
+              <strong class="kpi-num" id="res-year-saving">151 980 ₽</strong>
+              <span class="kpi-hint" id="res-year-hint">1-й месяц −35% + 11 мес. по открытому каталогу</span>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-row">
+              <span>Средняя цена корзины TEDJAS (каталог)</span>
+              <strong id="res-avg-catalog">2 558 ₽/кг</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Средняя цена 1-й партии (−35%)</span>
+              <strong class="text-crimson" id="res-avg-first">1 663 ₽/кг</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Чашек в месяц (по 18 г)</span>
+              <strong id="res-cups-count">2 222 шт.</strong>
+            </div>
+          </div>
+
+          <p class="honest-disclaimer">
+            Расчёт по открытому каталогу tedjas.coffee; точный оптовый прайс подтвердит менеджер.
+          </p>
+
+          <div class="cta-block">
+            <button type="button" class="btn-primary" id="btn-degustation">
+              <span>Получить бесплатный дегустационный сет</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="cta-secondary-row">
+              <button type="button" class="btn-ghost" id="btn-toggle-brief">Посмотреть текст брифа</button>
+              <a class="direct-tg" href="https://t.me/coffeetedjas" target="_blank" rel="noopener">Написать в @coffeetedjas напрямую ↗</a>
+            </div>
+            <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
+            <div class="brief-preview" id="brief-preview" hidden>
+              <div class="brief-preview-head">
+                <span>Готовый бриф для менеджера TEDJAS</span>
+                <button type="button" class="btn-mini-copy" id="btn-copy-only">Скопировать</button>
+              </div>
+              <pre id="brief-text"></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="lots-section" aria-label="Рекомендованные лоты TEDJAS">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">Шаг 2 · Автоподбор</span>
+            <h2>Три реальных лота TEDJAS под&nbsp;ваше меню</h2>
+          </div>
+          <p class="section-note">Названия, вкусовые профили и&nbsp;цены за&nbsp;1&nbsp;кг взяты из&nbsp;живого каталога <a href="https://tedjas.coffee/catalog/coffee/" target="_blank" rel="noopener">tedjas.coffee</a>. Можно заменить любой лот&nbsp;— расчёт пересчитается мгновенно.</p>
+        </div>
+
+        <div class="lots-grid" id="lots-grid">
+          <!-- Карточки рендерятся из реальных данных каталога в app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-tedjas">
+        <span>Оптовый отдел TEDJAS Coffee · Москва</span>
+        <a href="https://tedjas.coffee/opt/" target="_blank" rel="noopener">tedjas.coffee/opt</a>
+        <a href="https://t.me/coffeetedjas" target="_blank" rel="noopener">Telegram @coffeetedjas</a>
+      </div>
+      <div class="footer-credit">
+        Собрано за вечер лабораторией Whoopy · <a href="https://whoopy.ru/" target="_blank" rel="noopener">whoopy.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
