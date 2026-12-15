@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Калькулятор партии корпоративного мерча · Моспошив</title>
+  <meta name="description" content="Расчёт партии базовой одежды и нанесения логотипа по открытым оптовым ценам mos-poshiv.ru. Готовый B2B-бриф для менеджера в 1 клик." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121213'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='14' fill='%23ffffff'%3E%D0%9C%D0%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://mos-poshiv.ru/" target="_blank" rel="noopener noreferrer" aria-label="Моспошив — перейти на сайт">
+        <span class="brand-word">МОСПОШИВ</span>
+        <span class="brand-tag">B2B · расчёт партии</span>
+      </a>
+      <nav class="header-links" aria-label="Контакты Моспошив">
+        <a href="https://mos-poshiv.ru/store/" target="_blank" rel="noopener noreferrer">Каталог</a>
+        <a href="https://mos-poshiv.ru/services/" target="_blank" rel="noopener noreferrer">Типография</a>
+        <a href="https://t.me/mos_poshiv2014" target="_blank" rel="noopener noreferrer" class="header-cta">@mos_poshiv2014</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Собственное производство в Подмосковье · Своя типография</p>
+          <h1>Калькулятор партии корпоративного мерча</h1>
+          <p class="hero-lead">
+            Соберите состав партии из открытого каталога <strong>mos-poshiv.ru</strong>, выберите способ нанесения и получите расчёт за 1&nbsp;шт. и всю партию плюс готовый бриф для менеджера.
+          </p>
+        </div>
+        <div class="hero-facts" aria-label="Ключевые факты производства">
+          <div class="fact">
+            <span class="fact-num">XS–4XL</span>
+            <span class="fact-label">размерный ряд на складе</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">1–2 дня</span>
+            <span class="fact-label">отгрузка базы со склада</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">4 техники</span>
+            <span class="fact-label">DTF, DTG, шелкография, вышивка</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="presets-bar" aria-label="Готовые сценарии партии">
+      <div class="container presets-inner">
+        <span class="presets-label">Быстрый старт:</span>
+        <div class="presets-list" role="group" aria-label="Пресеты партии">
+          <button type="button" class="preset-btn is-active" data-preset="team30">Команда · 30 шт.</button>
+          <button type="button" class="preset-btn" data-preset="corp100">Корпоративный мерч · 100 шт.</button>
+          <button type="button" class="preset-btn" data-preset="event200">Конференция / промо · 200 шт.</button>
+          <button type="button" class="preset-btn" data-preset="capsule50">Премиум-капсула · 50 шт.</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="container workspace-grid">
+        <!-- LEFT: BUILDER -->
+        <div class="builder">
+          <!-- STEP 1: ITEMS -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="step-badge">01</span>
+                <h2>Состав партии из каталога mos-poshiv.ru</h2>
+              </div>
+              <span class="panel-note">Цены с сайта за базовые размеры XS–L</span>
+            </div>
+
+            <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Категории каталога"></div>
+
+            <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+
+            <div class="batch-block">
+              <div class="batch-head">
+                <h3>Выбранные позиции в партии</h3>
+                <button type="button" class="text-btn" id="clearBatchBtn">Сбросить</button>
+              </div>
+              <div class="batch-list" id="batchList"></div>
+              <p class="size-hint">
+                На ряд базовых моделей в каталоге <strong>mos-poshiv.ru</strong> размеры <strong>XL–4XL</strong> стоят на 10% дороже базовой цены XS–L (например, 1&nbsp;177&nbsp;₽ вместо 1&nbsp;070&nbsp;₽). Вы можете учесть примерную долю больших размеров ниже.
+              </p>
+              <div class="xl-row">
+                <label for="xlShareRange" class="xl-label">
+                  Доля размеров XL–4XL в партии: <strong id="xlShareVal">20%</strong>
+                </label>
+                <input type="range" id="xlShareRange" min="0" max="100" step="5" value="20" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: PRINTING -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="step-badge">02</span>
+                <h2>Нанесение логотипа</h2>
+              </div>
+              <a class="panel-link" href="https://mos-poshiv.ru/services/" target="_blank" rel="noopener noreferrer">Прайс типографии ↗</a>
+            </div>
+
+            <div class="method-grid" id="methodGrid" role="radiogroup" aria-label="Способ нанесения">
+              <button type="button" class="method-card" data-method="none">
+                <span class="method-title">Без нанесения</span>
+                <span class="method-desc">Чистая база со склада</span>
+              </button>
+              <button type="button" class="method-card is-active" data-method="dtf">
+                <span class="method-title">DTF-печать</span>
+                <span class="method-desc">От 5 шт. · любые цвета</span>
+              </button>
+              <button type="button" class="method-card" data-method="shelko">
+                <span class="method-title">Шелкография</span>
+                <span class="method-desc">От 30 шт. · выгодно в тираже</span>
+              </button>
+              <button type="button" class="method-card" data-method="dtg">
+                <span class="method-title">Прямая DTG</span>
+                <span class="method-desc">От 1 шт. · печать по хлопку</span>
+              </button>
+              <button type="button" class="method-card" data-method="vyshivka">
+                <span class="method-title">Вышивка</span>
+                <span class="method-desc">По числу стежков (по макету)</span>
+              </button>
+            </div>
+
+            <div class="print-controls" id="printControls"></div>
+
+            <div class="print-tip" id="printTip" hidden></div>
+
+            <div class="extra-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="prepMaketCheck" />
+                <span>Нужна предпечатная подготовка / правка макета <strong>(+2 000 ₽ разово, по прайсу сайта)</strong></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 3: DETAILS FOR BRIEF -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="step-badge">03</span>
+                <h2>Параметры для брифа менеджеру</h2>
+              </div>
+              <span class="panel-note">Необязательно — подставится в сообщение</span>
+            </div>
+
+            <div class="brief-fields">
+              <div class="field">
+                <label for="companyInput">Компания или проект</label>
+                <input type="text" id="companyInput" placeholder="Например, студия / IT-команда" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="colorInput">Желаемые цвета изделий</label>
+                <input type="text" id="colorInput" placeholder="Например, чёрный, молочный, графит" value="Чёрный / базовые из наличия" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="deadlineInput">Желаемый срок</label>
+                <input type="text" id="deadlineInput" placeholder="Например, к 25 декабря / 2 недели" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: STICKY SUMMARY -->
+        <aside class="summary-col" aria-label="Итоговый расчёт партии">
+          <div class="summary-card">
+            <div class="summary-top">
+              <span class="summary-kicker">Предварительная смета</span>
+              <span class="summary-qty" id="sumTotalQty">30 шт.</span>
+            </div>
+
+            <div class="summary-main">
+              <div class="metric">
+                <span class="metric-label">Итого за партию</span>
+                <strong class="metric-value" id="sumTotalPrice">—</strong>
+              </div>
+              <div class="metric-sub">
+                <span>Средняя цена за 1 шт.</span>
+                <strong id="sumUnitPrice">—</strong>
+              </div>
+            </div>
+
+            <div class="breakdown" id="summaryBreakdown"></div>
+
+            <div class="honest-note" id="honestNote">
+              Расчёт собран по открытым ценам <strong>mos-poshiv.ru</strong>. Оптовые условия на крупные партии, актуальное наличие на складе и точную стоимость нанесения по макету подтвердит менеджер.
+            </div>
+
+            <div class="cta-stack">
+              <button type="button" class="btn-primary" id="copyBriefBtn">
+                <span>Скопировать готовый бриф</span>
+              </button>
+              <div class="cta-row">
+                <a class="btn-secondary" id="tgLink" href="https://t.me/mos_poshiv2014" target="_blank" rel="noopener noreferrer">
+                  Написать в Telegram
+                </a>
+                <a class="btn-secondary" id="mailLink" href="mailto:zakaz@mos-poshiv.ru">
+                  На почту
+                </a>
+              </div>
+              <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+            </div>
+
+            <details class="brief-preview">
+              <summary>Посмотреть текст брифа</summary>
+              <pre id="briefText"></pre>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>МОСПОШИВ</strong>
+        <span>Москва, ул. Покровка, 7/9 · +7 985 920-10-61 · zakaz@mos-poshiv.ru</span>
+      </div>
+      <div class="footer-whoopy">
+        Собрано за вечер лабораторией <a href="https://whoopy.ru/" target="_blank" rel="noopener noreferrer">Whoopy · whoopy.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
