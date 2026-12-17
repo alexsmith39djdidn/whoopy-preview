@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Конфигуратор зала HoReCa — Подстолья.ру</title>
+  <meta name="description" content="Интерактивный расчёт комплектации зала для кафе и ресторанов на открытых ценах podstolya.ru: подстолья со склада, совместимые столешницы и венские стулья." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <a href="https://podstolya.ru" target="_blank" rel="noopener noreferrer" class="brand__name">Подстолья.ру</a>
+        <span class="brand__sep" aria-hidden="true"></span>
+        <span class="brand__tag">Конфигуратор зала HoReCa · Москва</span>
+      </div>
+
+      <div class="presets" role="tablist" aria-label="Быстрые пресеты зала">
+        <button type="button" class="preset-btn is-active" data-preset="coffee" role="tab" aria-selected="true">
+          <span class="preset-btn__title">Кофейня</span>
+          <span class="preset-btn__sub">10 столов · 20 мест</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="bistro" role="tab" aria-selected="false">
+          <span class="preset-btn__title">Бистро</span>
+          <span class="preset-btn__sub">14 столов · 36 мест</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="custom" role="tab" aria-selected="false">
+          <span class="preset-btn__title">Свой зал</span>
+          <span class="preset-btn__sub">Гибкий подбор</span>
+        </button>
+      </div>
+
+      <a href="tel:+74951338214" class="topbar__phone">+7 (495) 133-82-14</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container layout">
+      <!-- LEFT: CONFIGURATOR -->
+      <div class="config-col">
+        <div class="hero-bar">
+          <h1 class="hero-bar__title">Соберите комплект зала за минуту</h1>
+          <p class="hero-bar__desc">Реальные остатки склада в Москве, автопроверка совместимости подстолья и столешницы, живая смета с экономией.</p>
+        </div>
+
+        <!-- STEP 1: BASES -->
+        <section class="step-card" aria-labelledby="step-base-title">
+          <div class="step-head">
+            <div class="step-head__left">
+              <span class="step-num">1</span>
+              <h2 id="step-base-title" class="step-title">Подстолье</h2>
+            </div>
+            <span class="step-badge step-badge--stock">Все 8 моделей в наличии на складе</span>
+          </div>
+          <div class="bases-grid" id="bases-grid" role="radiogroup" aria-label="Выбор подстолья"></div>
+        </section>
+
+        <!-- STEP 2: TABLETOPS -->
+        <section class="step-card" aria-labelledby="step-top-title">
+          <div class="step-head">
+            <div class="step-head__left">
+              <span class="step-num">2</span>
+              <h2 id="step-top-title" class="step-title">Столешница «Профлит»</h2>
+              <span class="step-note">фанера 18 мм, торцы 45°, белый цвет</span>
+            </div>
+            <span class="compat-pill" id="compat-pill">✓ Совместимо</span>
+          </div>
+          <div class="tops-grid" id="tops-grid" role="radiogroup" aria-label="Выбор столешницы"></div>
+        </section>
+
+        <!-- STEP 3: QUANTITY & CHAIRS -->
+        <section class="step-card" aria-labelledby="step-qty-title">
+          <div class="step-head">
+            <div class="step-head__left">
+              <span class="step-num">3</span>
+              <h2 id="step-qty-title" class="step-title">Количество столов и стулья</h2>
+            </div>
+            <span class="step-note" id="stock-note">На складе достаточно подстолий</span>
+          </div>
+
+          <div class="qty-chairs-grid">
+            <!-- Tables count -->
+            <div class="control-box">
+              <div class="control-box__head">
+                <label for="tables-range" class="control-label">Количество столов</label>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" id="tables-minus" aria-label="Уменьшить количество столов">−</button>
+                  <input type="number" id="tables-input" class="stepper__val" min="2" max="50" value="10" aria-label="Количество столов" />
+                  <button type="button" class="stepper__btn" id="tables-plus" aria-label="Увеличить количество столов">+</button>
+                </div>
+              </div>
+              <input type="range" id="tables-range" class="range-input" min="2" max="50" value="10" />
+              <div class="range-marks">
+                <span>2 стола</span>
+                <span>15</span>
+                <span>30</span>
+                <span>50 столов</span>
+              </div>
+              <div class="stock-warn" id="stock-warn" hidden></div>
+            </div>
+
+            <!-- Chairs -->
+            <div class="control-box">
+              <div class="control-box__head">
+                <span class="control-label">Венские деревянные стулья</span>
+                <div class="seats-quick" id="seats-quick">
+                  <button type="button" class="chip-btn is-active" data-mult="2">2× стола</button>
+                  <button type="button" class="chip-btn" data-mult="4">4× стола</button>
+                </div>
+              </div>
+              <div class="chairs-list" id="chairs-list" role="radiogroup" aria-label="Выбор стульев"></div>
+              <div class="chairs-qty-row" id="chairs-qty-row">
+                <span class="chairs-qty-row__label">Всего стульев (мест в зале)</span>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" id="chairs-minus" aria-label="Уменьшить количество стульев">−</button>
+                  <input type="number" id="chairs-input" class="stepper__val" min="0" max="200" value="20" aria-label="Количество стульев" />
+                  <button type="button" class="stepper__btn" id="chairs-plus" aria-label="Увеличить количество стульев">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE ESTIMATE CARD -->
+      <aside class="smeta-col" aria-label="Живая смета зала">
+        <div class="smeta-card" id="smeta-card">
+          <div class="smeta-card__head">
+            <div>
+              <div class="smeta-card__eyebrow">Смета комплектации</div>
+              <h2 class="smeta-card__title" id="smeta-title">Кофейня · 10 столов</h2>
+            </div>
+            <span class="smeta-card__seats" id="smeta-seats">20 мест</span>
+          </div>
+
+          <div class="smeta-lines" id="smeta-lines"></div>
+
+          <div class="smeta-status">
+            <div class="status-row">
+              <span class="status-dot status-dot--green"></span>
+              <span id="status-base-text">Подстолья со склада в Москве — отгрузка сегодня</span>
+            </div>
+            <div class="status-row">
+              <span class="status-dot status-dot--amber"></span>
+              <span id="status-order-text">Столешницы и стулья — под заказ</span>
+            </div>
+          </div>
+
+          <div class="smeta-total">
+            <div class="smeta-total__row">
+              <span class="smeta-total__label">Итого со скидкой</span>
+              <span class="smeta-total__base" id="smeta-base-price">437 380 ₽</span>
+            </div>
+            <div class="smeta-total__main">
+              <span class="smeta-total__price" id="smeta-discount-price">369 380 ₽</span>
+              <span class="smeta-total__per-seat" id="smeta-per-seat">18 469 ₽ / место</span>
+            </div>
+            <div class="smeta-saving" id="smeta-saving-box">
+              <span class="smeta-saving__label">Ваша экономия по скидочным ценам</span>
+              <strong class="smeta-saving__val" id="smeta-saving-val">68 000 ₽ (−15,5%)</strong>
+            </div>
+          </div>
+
+          <div class="smeta-actions">
+            <button type="button" class="btn btn--primary" id="copy-smeta-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copy-smeta-label">Скопировать смету для заявки</span>
+            </button>
+            <a href="https://t.me/podstolya_bot" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+              <span>Открыть Telegram-бот @podstolya_bot</span>
+            </a>
+          </div>
+
+          <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" hidden>
+            Спецификация скопирована — вставьте её в @podstolya_bot или письмо на zakaz@podstolya.ru
+          </div>
+
+          <div class="smeta-contacts">
+            <span>Заявки: <a href="mailto:zakaz@podstolya.ru">zakaz@podstolya.ru</a></span>
+            <span>·</span>
+            <a href="tel:+74951338214">+7 (495) 133-82-14</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MOBILE STICKY BAR -->
+  <div class="mobile-bar" id="mobile-bar">
+    <div class="mobile-bar__info">
+      <div class="mobile-bar__price" id="mobile-price">369 380 ₽</div>
+      <div class="mobile-bar__save" id="mobile-save">Экономия 68 000 ₽</div>
+    </div>
+    <a href="#smeta-card" class="mobile-bar__btn">К смете ↓</a>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Прототип собран за вечер командой <a href="https://whoopy.ru" target="_blank" rel="noopener noreferrer">Whoopy (whoopy.ru)</a> на открытых ценах <a href="https://podstolya.ru" target="_blank" rel="noopener noreferrer">podstolya.ru</a> — 17.12.2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
